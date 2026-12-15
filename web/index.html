@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS from scratch, running in your browser</title>
+  <style>
+    body { margin: 0; background: #111; color: #ddd; font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 24px; }
+    h1 { font-size: 1.4rem; margin: 0 0 6px; }
+    p { margin: 0 0 16px; color: #aaa; max-width: 720px; text-align: center; line-height: 1.5; }
+    #screen_container { border: 1px solid #333; background: #000; cursor: text; }
+    #screen_container div { white-space: pre; font: 16px monospace; line-height: 16px; }
+    #status { margin-top: 12px; font-size: .9rem; color: #888; }
+    a { color: #8ab4f8; }
+  </style>
+</head>
+<body>
+  <h1>OS from scratch</h1>
+  <p>A tiny x86 kernel written in C++ and assembly, booting in an emulator inside this page. Click the black screen and type: the keyboard driver prints each key.</p>
+  <div id="screen_container">
+    <div></div>
+    <canvas style="display: none"></canvas>
+  </div>
+  <div id="status">Starting the emulator...</div>
+  <p style="margin-top:16px"><a href="https://github.com/iamnikhil7/os_from_scratch">Source code on GitHub</a> · Emulator: <a href="https://github.com/copy/v86">v86</a></p>
+
+  <script src="libv86.js"></script>
+  <script>
+    const emulator = new V86({
+      wasm_path: "v86.wasm",
+      memory_size: 64 * 1024 * 1024,
+      vga_memory_size: 2 * 1024 * 1024,
+      screen_container: document.getElementById("screen_container"),
+      bios: { url: "bios/seabios.bin" },
+      vga_bios: { url: "bios/vgabios.bin" },
+      multiboot: { url: "mykernel.bin" },
+      autostart: true,
+    });
+    emulator.add_listener("emulator-started", () => {
+      document.getElementById("status").textContent = "Running. Click the screen and start typing.";
+    });
+  </script>
+</body>
+</html>

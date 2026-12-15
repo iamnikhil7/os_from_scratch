@@ -12,6 +12,20 @@ GlobalDescriptorTable::GlobalDescriptorTable() :
     asm volatile(
         "lgdt (%0)": :"p" (((uint8_t*) i) + 2)
     );
+
+    // Reload the segment registers so they point into this table,
+    // whatever values the bootloader left behind.
+    asm volatile(
+        "ljmp $0x10, $1f\n"
+        "1:\n"
+        "mov $0x18, %%ax\n"
+        "mov %%ax, %%ds\n"
+        "mov %%ax, %%es\n"
+        "mov %%ax, %%fs\n"
+        "mov %%ax, %%gs\n"
+        "mov %%ax, %%ss\n"
+        : : : "eax"
+    );
 };
 
 GlobalDescriptorTable::~GlobalDescriptorTable()

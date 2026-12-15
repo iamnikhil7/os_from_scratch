@@ -1,8 +1,8 @@
-GPPPARAMS = -m32 -fno-use-cxa-atexit -nostdlib -fno-builtin -fno-rtti -fno-exceptions -fno-leading-underscore -O0
+GPPPARAMS = -m32 -fno-pie -fno-stack-protector -ffreestanding -fno-use-cxa-atexit -nostdlib -fno-builtin -fno-rtti -fno-exceptions -fno-leading-underscore -O0
 
 ASPARAMS = --32
 
-ldparams = -melf_i386
+ldparams = -melf_i386 --no-warn-rwx-segments
 
 objects = loader.o interruptstubs.o kernel.o gdt.o port.o interrupts.o keyboard.o
 
@@ -16,6 +16,7 @@ mykernel.bin: linker.ld $(objects)
 	ld $(ldparams) -T $< -o $@ $(objects)
 
 mykernel.iso: mykernel.bin
+	rm -rf iso
 	mkdir iso
 	mkdir iso/boot
 	mkdir iso/boot/grub
@@ -36,7 +37,11 @@ run: mykernel.iso
 	sleep 1
 	clear
 
+run-qemu: mykernel.bin
+	qemu-system-i386 -kernel mykernel.bin
+
 clean:
-	rm -f *.iso
+	rm -f *.o *.bin *.iso
+	rm -rf site
 	rm -f *.bin
 	rm -f *.o

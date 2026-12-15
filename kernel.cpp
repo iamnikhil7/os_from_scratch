@@ -58,10 +58,18 @@ extern "C" void callConstructors()
     }
 }
 
+void clearScreen()
+{
+    uint16_t* VideoMemory = (uint16_t*)0xb8000;
+    for(int i = 0; i < 80*25; i++)
+        VideoMemory[i] = 0x0700 | ' ';  // light grey on black
+}
+
 extern "C" void entry(const void* multiboot_struct, unsigned int magicnumber)
 {
+    clearScreen();
     print("Hello World!\n");
-    print("line2\n");
+    print("Type something:\n");
     GlobalDescriptorTable gdt;
     InterruptManager idt(&gdt);
     KeyboardDriver keyboard(&idt);
