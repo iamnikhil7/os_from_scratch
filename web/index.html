@@ -12,11 +12,12 @@
     #screen_container div { white-space: pre; font: 16px monospace; line-height: 16px; }
     #status { margin-top: 12px; font-size: .9rem; color: #888; }
     a { color: #8ab4f8; }
+    code { background: #222; padding: 1px 6px; border-radius: 4px; color: #ffd866; }
   </style>
 </head>
 <body>
   <h1>OS from scratch</h1>
-  <p>A tiny x86 kernel written in C++ and assembly, booting in an emulator inside this page. Click the black screen and type: the keyboard driver prints each key.</p>
+  <p>A small x86 operating system written in C++ and assembly, booting in an emulator inside this page. Click the black screen and type <code>help</code> to see the commands, or <code>snake</code> to play.</p>
   <div id="screen_container">
     <div></div>
     <canvas style="display: none"></canvas>
@@ -37,7 +38,7 @@
       autostart: true,
     });
     emulator.add_listener("emulator-started", () => {
-      document.getElementById("status").textContent = "Running. Click the screen and start typing.";
+      document.getElementById("status").textContent = "Running. Click the screen, then type help or snake.";
     });
   </script>
 </body>
