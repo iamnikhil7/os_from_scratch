@@ -7,6 +7,7 @@
 #include "timer.hpp"
 #include "memory.hpp"
 #include "statusbar.hpp"
+#include "shell.hpp"
 
 typedef void (*constructor)();
 extern "C" constructor start_ctors;
@@ -41,25 +42,5 @@ extern "C" void entry(const void* multiboot_struct, unsigned int magicnumber)
     Timer::OnSecond(StatusBar::Draw);
     idt.Activate();
 
-    Terminal::PrintColored("Hello World!\n", LIGHT_GREEN);
-    Terminal::Print("Memory: ");
-    Terminal::PrintDec(info[2] / 1024 + 1);
-    Terminal::Print(" MB. Heap: ");
-    Terminal::PrintDec(heapSize / 1024 / 1024);
-    Terminal::Print(" MB at ");
-    Terminal::PrintHex(heapStart);
-    Terminal::Print("\nType something:\n");
-
-    while(1)
-    {
-        // Echo whatever is typed. Interrupts fill the key buffer; we wait
-        // with hlt between keys so the CPU isn't spinning at 100%.
-        while (Keyboard::HasKey())
-        {
-            uint8_t key = Keyboard::GetKey();
-            if (key < 0x80)
-                Terminal::PutChar((char)key);
-        }
-        asm volatile("hlt");
-    }
+    Shell::Run();
 }
