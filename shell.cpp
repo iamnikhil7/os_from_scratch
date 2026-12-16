@@ -6,6 +6,7 @@
 #include "memory.hpp"
 #include "cpu.hpp"
 #include "lib.hpp"
+#include "snake.hpp"
 
 // ------------------------------------------------------------------ helpers
 
@@ -332,6 +333,17 @@ static void CmdPanic(char*)
                  : : : "eax", "ecx", "edx");
 }
 
+static void CmdSnake(char*)
+{
+    int score = Snake::Play();
+    Terminal::Clear();
+    Terminal::Print("Thanks for playing. Score: ");
+    Terminal::PrintDec(score);
+    Terminal::Print("   Best this session: ");
+    Terminal::PrintDec(Snake::Best());
+    Terminal::PutChar('\n');
+}
+
 static const Command commands[] = {
     { "help", "", "show this list", CmdHelp },
     { "about", "", "what this is", CmdAbout },
@@ -345,6 +357,7 @@ static const Command commands[] = {
     { "color", "[name]", "change the text colour", CmdColor },
     { "history", "", "commands you've typed (up and down arrows too)", CmdHistory },
     { "sleep", "<ms>", "wait using the timer", CmdSleep },
+    { "snake", "", "play Snake", CmdSnake },
     { "panic", "", "trigger a CPU exception to see the crash screen", CmdPanic },
     { "reboot", "", "restart the machine", CmdReboot },
     { "halt", "", "stop the CPU", CmdHalt },
@@ -444,7 +457,9 @@ static void Banner()
     Terminal::PutChar('\n');
     Terminal::Print(" A tiny 32-bit kernel by Nikhil Khanal. Type ");
     Terminal::PrintColored("help", YELLOW);
-    Terminal::Print(" to see the commands.\n\n");
+    Terminal::Print(" to see the commands,\n or ");
+    Terminal::PrintColored("snake", YELLOW);
+    Terminal::Print(" to play a game.\n\n");
 }
 
 namespace Shell
