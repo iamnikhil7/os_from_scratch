@@ -90,7 +90,7 @@ Other targets:
 
 ## Credits
 
-The boot, GDT and interrupt setup started from the "Write your own Operating System" video series. Everything from the terminal driver on is my own. v86 is BSD-2-Clause licensed; SeaBIOS is LGPL.
+The boot, GDT and interrupt setup started from the "Write your own Operating System" video series. The terminal, keyboard rewrite, timer, clock, heap, shell and Snake were built on top of that. v86 is BSD-2-Clause licensed; SeaBIOS is LGPL.
 
 ## Author
 
