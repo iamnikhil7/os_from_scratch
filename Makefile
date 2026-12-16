@@ -4,7 +4,7 @@ ASPARAMS = --32
 
 ldparams = -melf_i386 --no-warn-rwx-segments
 
-objects = loader.o interruptstubs.o kernel.o gdt.o port.o interrupts.o keyboard.o lib.o terminal.o
+objects = loader.o interruptstubs.o kernel.o gdt.o port.o interrupts.o keyboard.o lib.o terminal.o timer.o rtc.o memory.o cpu.o statusbar.o
 
 %.o: %.cpp
 	g++ $(GPPPARAMS) -o $@ -c $<
