@@ -30,6 +30,14 @@ extern "C" void entry(const void* multiboot_struct, unsigned int magicnumber)
 
     while(1)
     {
-
+        // Echo whatever is typed. Interrupts fill the key buffer; we wait
+        // with hlt between keys so the CPU isn't spinning at 100%.
+        while (Keyboard::HasKey())
+        {
+            uint8_t key = Keyboard::GetKey();
+            if (key < 0x80)
+                Terminal::PutChar((char)key);
+        }
+        asm volatile("hlt");
     }
 }
