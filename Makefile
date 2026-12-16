@@ -1,10 +1,10 @@
-GPPPARAMS = -m32 -fno-pie -fno-stack-protector -ffreestanding -fno-use-cxa-atexit -nostdlib -fno-builtin -fno-rtti -fno-exceptions -fno-leading-underscore -O0
+GPPPARAMS = -m32 -fno-pie -fno-stack-protector -ffreestanding -fno-use-cxa-atexit -nostdlib -fno-builtin -fno-rtti -fno-exceptions -fno-leading-underscore -fno-threadsafe-statics -Wno-write-strings -O0
 
 ASPARAMS = --32
 
 ldparams = -melf_i386 --no-warn-rwx-segments
 
-objects = loader.o interruptstubs.o kernel.o gdt.o port.o interrupts.o keyboard.o
+objects = loader.o interruptstubs.o kernel.o gdt.o port.o interrupts.o keyboard.o lib.o terminal.o
 
 %.o: %.cpp
 	g++ $(GPPPARAMS) -o $@ -c $<
